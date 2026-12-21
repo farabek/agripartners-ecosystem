@@ -5,8 +5,9 @@ Choose the destination that matches what you need.
 | You are / you want to... | Start here |
 | --- | --- |
 | Product user or evaluator | [Open the live AgriPartners Alpha](https://agripartners.vercel.app/#home) |
-| Developer or technical reviewer | The active product source and technical documentation are maintained privately. Start with the [repository map](REPOSITORY_MAP.md) and [security policy](SECURITY.md). |
-| Funder, grant reviewer, or investor reviewing project materials | [Development Round Funding Package](https://github.com/farabek/agripartners-funding-package) |
+| Developer or technical reviewer | The active product source and technical documentation are maintained privately. Start with [Review Guide for Funders, Grant Reviewers and Investors](REVIEWERS.md), then the [repository map](REPOSITORY_MAP.md) and [security policy](SECURITY.md). |
+| Funder, grant reviewer, or investor reviewing project materials | [Review Guide for Funders, Grant Reviewers and Investors](REVIEWERS.md) · [Development Round Funding Package](https://github.com/farabek/agripartners-funding-package) |
+| Check which product build is live | [Public build metadata](https://agripartners.vercel.app/build-info.json) · [Backend health](https://agripartners-zlp2.onrender.com/health) |
 | Anyone asking who may fund each component or what is confirmed | Funding sources and status: [English](https://github.com/farabek/agripartners-funding-package/blob/main/guides/FUNDING_SOURCES_AND_STATUS.md) · [Русский](https://github.com/farabek/agripartners-funding-package/blob/main/guides/FUNDING_SOURCES_AND_STATUS_RU.md) |
 | Anyone who wants a simple explanation of the USD 40,000 budget | Budget explained: [English](https://github.com/farabek/agripartners-funding-package/blob/main/guides/BUDGET_EXPLAINED.md) · [Русский](https://github.com/farabek/agripartners-funding-package/blob/main/guides/BUDGET_EXPLAINED_RU.md) |
 | Anyone reviewing formation, legal, accounting, banking, or payment readiness | Corporate Setup budget: [English](https://github.com/farabek/agripartners-funding-package/blob/main/guides/CORPORATE_SETUP_BUDGET.md) · [Русский](https://github.com/farabek/agripartners-funding-package/blob/main/guides/CORPORATE_SETUP_BUDGET_RU.md) |

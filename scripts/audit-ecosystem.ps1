@@ -104,6 +104,10 @@ function Test-KeyUrls {
         'https://github.com/farabek/agripartners-funding-package',
         'https://github.com/farabek/agripartners-ecosystem',
         'https://github.com/farabek/agripartners-ecosystem/blob/main/START_HERE.md',
+        'https://github.com/farabek/agripartners-ecosystem/blob/main/REVIEWERS.md',
+        'https://github.com/farabek/agripartners-funding-package/blob/main/guides/STATUS_UPDATE_2026-12-21.md',
+        'https://github.com/farabek/agripartners-funding-package/blob/main/guides/GRANT_REVIEW_PACKET.md',
+        'https://github.com/farabek/agripartners-funding-package/blob/main/guides/INVESTOR_REVIEW_GUIDE.md',
         'https://github.com/farabek/agripartners-funding-package/blob/main/guides/BUDGET_EXPLAINED.md',
         'https://github.com/farabek/agripartners-funding-package/blob/main/guides/BUDGET_EXPLAINED_RU.md',
         'https://github.com/farabek/agripartners-funding-package/blob/main/guides/CORPORATE_SETUP_BUDGET.md',
@@ -206,7 +210,12 @@ function Test-RemoteNavigationContent {
         @{ Repo = 'farabek/agripartners-funding-package'; Path = 'README.md'; Pattern = 'guides/FEEDLOT_PILOT_EXPLAINED.md'; Label = 'Funding README links to the Feedlot Pilot guide' },
         @{ Repo = 'farabek/agripartners-funding-package'; Path = 'README.md'; Pattern = 'guides/HISSAR_PILOT_EXPLAINED.md'; Label = 'Funding README links to the Hissar Pilot guide' },
         @{ Repo = 'farabek/agripartners-funding-package'; Path = 'README.md'; Pattern = 'guides/FUNDING_SOURCES_AND_STATUS.md'; Label = 'Funding README links to funding sources and status' },
+        @{ Repo = 'farabek/agripartners-funding-package'; Path = 'README.md'; Pattern = 'guides/STATUS_UPDATE_2026-12-21.md'; Label = 'Funding README links to the current status update' },
+        @{ Repo = 'farabek/agripartners-funding-package'; Path = 'README.md'; Pattern = 'guides/GRANT_REVIEW_PACKET.md'; Label = 'Funding README links to the grant review packet' },
+        @{ Repo = 'farabek/agripartners-funding-package'; Path = 'README.md'; Pattern = 'guides/INVESTOR_REVIEW_GUIDE.md'; Label = 'Funding README links to the investor review guide' },
         @{ Repo = 'farabek/agripartners-ecosystem'; Path = 'START_HERE.md'; Pattern = 'farabek/agripartners-funding-package'; Label = 'Start Here routes funding users' },
+        @{ Repo = 'farabek/agripartners-ecosystem'; Path = 'START_HERE.md'; Pattern = 'REVIEWERS.md'; Label = 'Start Here routes reviewers to the review guide' },
+        @{ Repo = 'farabek/agripartners-ecosystem'; Path = 'README.md'; Pattern = 'REVIEWERS.md'; Label = 'Ecosystem README links to the review guide' },
         @{ Repo = 'farabek/agripartners-ecosystem'; Path = 'README.md'; Pattern = 'farabek/agripartners-platform'; Label = 'Ecosystem README names the active Product repository' }
     )
 
