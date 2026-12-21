@@ -8,6 +8,7 @@ on:
       - 'scripts/audit-ecosystem.ps1'
       - 'README.md'
       - 'START_HERE.md'
+      - 'REVIEWERS.md'
       - 'REPOSITORY_MAP.md'
   schedule:
     - cron: '15 7 * * *'
@@ -19,6 +20,7 @@ on:
       - 'scripts/audit-ecosystem.ps1'
       - 'README.md'
       - 'START_HERE.md'
+      - 'REVIEWERS.md'
       - 'REPOSITORY_MAP.md'
 
 permissions:
