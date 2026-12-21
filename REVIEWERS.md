@@ -33,11 +33,12 @@ technical demonstration.
 | Product usage walkthrough | [Live demo](https://agripartners.vercel.app/) — the demo is illustrative and uses demonstration models |
 
 The build metadata is the public receipt for the deployed frontend. For the review dated
-2026-12-21, it reported release `Alpha v1.2`, commit `9ff8fe4`, and build time
-`2026-12-21T17:24:03.778Z`. Production CI, smoke checks, and the local ecosystem audit passed on
-that revision: 261 automated tests across the reviewed frontend/runtime suites, a successful
-production smoke run, and 44 passed ecosystem audit checks. Raw logs are available to reviewers
-under the controlled-access process below.
+2026-12-21, it reported release `Alpha v1.2`, commit `4d2ba49`, and build time
+`2026-12-21T17:46:17.983Z`. The application code was last changed in `9ff8fe4`; on that revision
+production CI, smoke checks, and the local ecosystem audit passed: 261 automated tests across the
+reviewed frontend/runtime suites, a successful production smoke run, and 44 passed ecosystem audit
+checks. Later commits changed documentation only. Raw logs are available to reviewers under the
+controlled-access process below.
 
 ## What is public and what is private
 
