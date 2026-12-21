@@ -2,7 +2,10 @@
 
 ## Change ownership
 
-- Product behavior and code changes are reviewed in `farabek/agripartners`.
+- Product behavior and code changes are reviewed in the private
+  `farabek/agripartners-platform` repository.
+- The former public `farabek/agripartners` repository is retired and must not
+  receive new product changes.
 - Funding narrative changes are reviewed in
   `farabek/agripartners-funding-package`.
 - Operational and relationship changes are reviewed privately in

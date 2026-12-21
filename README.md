@@ -7,10 +7,17 @@ governance, and security reporting.
 
 | Repository | Visibility | Responsibility |
 | --- | --- | --- |
-| [`farabek/agripartners`](https://github.com/farabek/agripartners) | Public | Product source code, contracts, application documentation, tests, and deployment configuration |
+| `farabek/agripartners-platform` | Private | Active product source code, contracts, application documentation, tests, and deployment configuration |
 | [`farabek/agripartners-funding-package`](https://github.com/farabek/agripartners-funding-package) | Public | Grant- and funding-facing materials intended for external review |
 | `farabek/agripartners-hq` | Private | Internal operations, relationship CRM, outreach, decisions, and working pipelines |
 | [`farabek/agripartners-ecosystem`](https://github.com/farabek/agripartners-ecosystem) | Public | This repository: cross-repository map, governance, architecture boundaries, and security contacts |
+
+`farabek/agripartners` is the retired former public Alpha repository. It is no
+longer an active source of truth or an active development destination.
+
+`farabek/agripartners-uzbekistan` is a separate private prototype for a proposed
+Uzbekistan company. It is not a subsidiary, branch, operating arm, or canonical
+product repository of AgriPartners OÜ.
 
 `farabek/near-project` is not a canonical AgriPartners repository. It belongs to
 a separate NEAR Edu-Arbitrage project.
@@ -33,10 +40,12 @@ Run the complete local audit from this repository:
 
 It verifies all four canonical local clones, their remotes and clean `main`
 branches, repository ownership markers, public GitHub state, production commit,
-navigation links, and forbidden private/secret paths. The scheduled
+navigation links, and forbidden private/secret paths where the public CI token
+has access. The scheduled
 [Ecosystem audit workflow](.github/workflows/ecosystem-audit.yml) checks the
-public repositories and Vercel every day; private HQ remains a local-only check
-unless a dedicated read-only secret is explicitly configured.
+public repositories and Vercel every day. The private product and HQ
+repositories remain local-only checks and are never accessed by the public
+workflow.
 
 This repository intentionally contains no credentials, personal contact data,
 private CRM records, outreach pipelines, or duplicated product/funding content.

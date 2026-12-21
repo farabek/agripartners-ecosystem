@@ -23,7 +23,7 @@ if (-not $WorkspaceRoot) {
 }
 
 $repositories = @(
-    [pscustomobject]@{ Name = 'Product'; Slug = 'farabek/agripartners'; Local = 'agripartners'; Visibility = 'public' },
+    [pscustomobject]@{ Name = 'Product'; Slug = 'farabek/agripartners-platform'; Local = 'agripartners'; Visibility = 'private' },
     [pscustomobject]@{ Name = 'Funding'; Slug = 'farabek/agripartners-funding-package'; Local = 'agripartners-funding-package-github'; Visibility = 'public' },
     [pscustomobject]@{ Name = 'HQ'; Slug = 'farabek/agripartners-hq'; Local = 'agripartners-hq'; Visibility = 'private' },
     [pscustomobject]@{ Name = 'Ecosystem'; Slug = 'farabek/agripartners-ecosystem'; Local = 'agripartners-ecosystem-public'; Visibility = 'public' }
@@ -101,11 +101,9 @@ function Test-PublicRepositoryState {
 function Test-KeyUrls {
     $urls = @(
         'https://agripartners.vercel.app/',
-        'https://github.com/farabek/agripartners',
         'https://github.com/farabek/agripartners-funding-package',
         'https://github.com/farabek/agripartners-ecosystem',
         'https://github.com/farabek/agripartners-ecosystem/blob/main/START_HERE.md',
-        'https://github.com/farabek/agripartners/blob/main/SECURITY.md',
         'https://github.com/farabek/agripartners-funding-package/blob/main/guides/BUDGET_EXPLAINED.md',
         'https://github.com/farabek/agripartners-funding-package/blob/main/guides/BUDGET_EXPLAINED_RU.md',
         'https://github.com/farabek/agripartners-funding-package/blob/main/guides/CORPORATE_SETUP_BUDGET.md',
@@ -130,12 +128,31 @@ function Test-KeyUrls {
 
 function Test-ProductionCommit {
     try {
-        $productCommit = (Get-GitHubJson 'repos/farabek/agripartners/commits/main').sha
         $buildInfo = (Get-Text 'https://agripartners.vercel.app/build-info.json') | ConvertFrom-Json
-        if ($buildInfo.commit -ne $productCommit) {
-            Fail "Vercel commit '$($buildInfo.commit)' does not match Product main '$productCommit'"
+        if (-not $buildInfo.commit -or $buildInfo.commit -notmatch '^[0-9a-f]{40}$') {
+            Fail "Vercel build-info commit is missing or is not a full SHA"
+            return
+        }
+        if ($Mode -eq 'Local') {
+            $productPath = Join-Path $WorkspaceRoot 'agripartners'
+            if (-not $SkipFetch) { [void](Invoke-Git $productPath @('fetch', '--quiet', 'origin', 'main')) }
+            $productCommit = Invoke-Git $productPath @('rev-parse', 'origin/main')
+            if ($buildInfo.commit -ne $productCommit) {
+                Fail "Vercel commit '$($buildInfo.commit)' does not match Product main '$productCommit'"
+            } else {
+                Pass "Vercel production matches Product main ($($productCommit.Substring(0, 7)))"
+            }
         } else {
-            Pass "Vercel production matches Product main ($($productCommit.Substring(0, 7)))"
+            try {
+                $productCommit = (Get-GitHubJson 'repos/farabek/agripartners-platform/commits/main').sha
+                if ($buildInfo.commit -ne $productCommit) {
+                    Fail "Vercel commit '$($buildInfo.commit)' does not match Product main '$productCommit'"
+                } else {
+                    Pass "Vercel production matches Product main ($($productCommit.Substring(0, 7)))"
+                }
+            } catch {
+                Warn "Vercel build-info commit $($buildInfo.commit.Substring(0, 7)) is well-formed; the private Product repository is not readable with the public CI token"
+            }
         }
     } catch {
         Fail "Production commit verification: $($_.Exception.Message)"
@@ -183,17 +200,14 @@ function Test-RemotePublicFiles {
 
 function Test-RemoteNavigationContent {
     $checks = @(
-        @{ Repo = 'farabek/agripartners'; Path = 'README.md'; Pattern = 'agripartners-ecosystem/blob/main/START_HERE.md'; Label = 'Product README links to Start Here' },
         @{ Repo = 'farabek/agripartners-funding-package'; Path = 'README.md'; Pattern = 'agripartners-ecosystem/blob/main/START_HERE.md'; Label = 'Funding README links to Start Here' },
         @{ Repo = 'farabek/agripartners-funding-package'; Path = 'README.md'; Pattern = 'guides/BUDGET_EXPLAINED.md'; Label = 'Funding README links to the plain-language budget' },
         @{ Repo = 'farabek/agripartners-funding-package'; Path = 'README.md'; Pattern = 'guides/CORPORATE_SETUP_BUDGET.md'; Label = 'Funding README links to the Corporate Setup budget' },
         @{ Repo = 'farabek/agripartners-funding-package'; Path = 'README.md'; Pattern = 'guides/FEEDLOT_PILOT_EXPLAINED.md'; Label = 'Funding README links to the Feedlot Pilot guide' },
         @{ Repo = 'farabek/agripartners-funding-package'; Path = 'README.md'; Pattern = 'guides/HISSAR_PILOT_EXPLAINED.md'; Label = 'Funding README links to the Hissar Pilot guide' },
         @{ Repo = 'farabek/agripartners-funding-package'; Path = 'README.md'; Pattern = 'guides/FUNDING_SOURCES_AND_STATUS.md'; Label = 'Funding README links to funding sources and status' },
-        @{ Repo = 'farabek/agripartners'; Path = 'README.md'; Pattern = 'guides/FEEDLOT_PILOT_EXPLAINED.md'; Label = 'Product README links to the Feedlot Pilot guide' },
-        @{ Repo = 'farabek/agripartners'; Path = 'README.md'; Pattern = 'guides/HISSAR_PILOT_EXPLAINED.md'; Label = 'Product README links to the Hissar Pilot guide' },
-        @{ Repo = 'farabek/agripartners'; Path = 'README.md'; Pattern = 'guides/FUNDING_SOURCES_AND_STATUS.md'; Label = 'Product README links to funding sources and status' },
-        @{ Repo = 'farabek/agripartners-ecosystem'; Path = 'START_HERE.md'; Pattern = 'farabek/agripartners-funding-package'; Label = 'Start Here routes funding users' }
+        @{ Repo = 'farabek/agripartners-ecosystem'; Path = 'START_HERE.md'; Pattern = 'farabek/agripartners-funding-package'; Label = 'Start Here routes funding users' },
+        @{ Repo = 'farabek/agripartners-ecosystem'; Path = 'README.md'; Pattern = 'farabek/agripartners-platform'; Label = 'Ecosystem README names the active Product repository' }
     )
 
     foreach ($check in $checks) {
