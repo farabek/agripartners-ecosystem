@@ -10,6 +10,7 @@ Each artifact has exactly one canonical home:
 | Product technical documentation | `farabek/agripartners-platform` |
 | Deployment and verification automation | `farabek/agripartners-platform` |
 | Public grant and funding package | `farabek/agripartners-funding-package` |
+| Uzbekistan fiat-only pilot application | `farabek/agripartners-uzbekistan-pilot` (private, separate local-company track) |
 | Internal CRM and relationship history | `farabek/agripartners-hq` |
 | Outreach templates and active pipelines | `farabek/agripartners-hq` |
 | Internal decisions and operating records | `farabek/agripartners-hq` |
