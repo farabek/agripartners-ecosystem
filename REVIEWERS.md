@@ -33,8 +33,8 @@ technical demonstration.
 | Product usage walkthrough | [Live demo](https://agripartners.vercel.app/) — the demo is illustrative and uses demonstration models |
 
 The build metadata is the public receipt for the deployed frontend. For the review dated
-2026-12-22, it reported release `Alpha v1.2`, commit `1228863`, and build time
-`2026-12-22T03:32:05.186Z`. On the current application code the full backend suite reported 646 passed and 27
+2026-12-22, it reported release `Alpha v1.2`, commit `376d246`, and build time
+`2026-12-22T03:34:35.130Z`. On the current application code the full backend suite reported 646 passed and 27
 skipped tests, the landing end-to-end run reported 12 passed checks, the production smoke run
 passed, and the local ecosystem audit passed 53 checks. Raw logs are available to reviewers under
 the controlled-access process below.
