@@ -1,6 +1,6 @@
 # Review Guide for Funders, Grant Reviewers and Investors
 
-**Last reviewed:** 2026-12-21
+**Last reviewed:** 2026-12-22
 
 This page is the public entry point for reviewers who need to check what AgriPartners is, what
 exists today, and how to request access to private diligence materials. It is an orientation guide,
