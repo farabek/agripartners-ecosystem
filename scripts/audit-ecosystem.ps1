@@ -26,6 +26,7 @@ $repositories = @(
     [pscustomobject]@{ Name = 'Product'; Slug = 'farabek/agripartners-platform'; Local = 'agripartners'; Visibility = 'private' },
     [pscustomobject]@{ Name = 'Funding'; Slug = 'farabek/agripartners-funding-package'; Local = 'agripartners-funding-package-github'; Visibility = 'public' },
     [pscustomobject]@{ Name = 'HQ'; Slug = 'farabek/agripartners-hq'; Local = 'agripartners-hq'; Visibility = 'private' },
+    [pscustomobject]@{ Name = 'Fiat Pilot'; Slug = 'farabek/agripartners-fiat-pilot'; Local = 'agripartners-fiat-pilot'; Visibility = 'private' },
     [pscustomobject]@{ Name = 'Ecosystem'; Slug = 'farabek/agripartners-ecosystem'; Local = 'agripartners-ecosystem-public'; Visibility = 'public' }
 )
 

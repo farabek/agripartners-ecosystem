@@ -14,7 +14,12 @@ governance, and security reporting.
 | [`farabek/agripartners-ecosystem`](https://github.com/farabek/agripartners-ecosystem) | Public | This repository: cross-repository map, governance, architecture boundaries, and security contacts |
 
 `farabek/agripartners` is the retired former public Alpha repository. It is no
-longer an active source of truth or an active development destination.
+longer an active source of truth or an active development destination. It is
+private and archived.
+
+`farabek/agripartners-fiat-prototype` is the superseded earlier static fiat
+prototype. It is private, archived, and not a canonical repository; the active
+fiat-only pilot is `farabek/agripartners-fiat-pilot`.
 
 The active separate local-company fiat-only pilot is
 [`farabek/agripartners-fiat-pilot`](https://github.com/farabek/agripartners-fiat-pilot) (private),
@@ -41,14 +46,14 @@ Run the complete local audit from this repository:
 .\scripts\audit-ecosystem.ps1 -Mode Local
 ```
 
-It verifies all four canonical local clones, their remotes and clean `main`
+It verifies all five canonical local clones, their remotes and clean `main`
 branches, repository ownership markers, public GitHub state, production commit,
 navigation links, and forbidden private/secret paths where the public CI token
 has access. The scheduled
 [Ecosystem audit workflow](.github/workflows/ecosystem-audit.yml) checks the
-public repositories and Vercel every day. The private product and HQ
-repositories remain local-only checks and are never accessed by the public
-workflow.
+public repositories and Vercel every day. The private Product, HQ, and Fiat
+Pilot repositories remain local-only checks and are never accessed by the
+public workflow.
 
 This repository intentionally contains no credentials, personal contact data,
 private CRM records, outreach pipelines, or duplicated product/funding content.

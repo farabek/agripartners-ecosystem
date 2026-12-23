@@ -4,8 +4,12 @@
 
 - Product behavior and code changes are reviewed in the private
   `farabek/agripartners-platform` repository.
+- Fiat-only pilot behavior and site changes are reviewed in the private
+  `farabek/agripartners-fiat-pilot` repository.
 - The former public `farabek/agripartners` repository is retired and must not
   receive new product changes.
+- The archived `farabek/agripartners-fiat-prototype` repository is superseded
+  and must not receive new changes.
 - Funding narrative changes are reviewed in
   `farabek/agripartners-funding-package`.
 - Operational and relationship changes are reviewed privately in

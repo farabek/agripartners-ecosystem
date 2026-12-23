@@ -20,6 +20,10 @@ The former public `farabek/agripartners` repository is retired and is not a
 canonical home for any artifact. Private repositories are listed for ownership
 clarity only; public documents must not present them as externally readable.
 
+`farabek/agripartners-fiat-prototype` is a superseded, archived private
+prototype. It is not a canonical home for any artifact; its successor is
+`farabek/agripartners-fiat-pilot`.
+
 ## Duplication rule
 
 Do not maintain editable copies of the same artifact in multiple repositories.
